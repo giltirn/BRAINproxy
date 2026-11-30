@@ -24,7 +24,7 @@ ssh \
   -o ServerAliveCountMax=3 \
   -o ExitOnForwardFailure=yes \
   -f -N -A \
-  -L 127.0.0.2:8443:inference0-api.sdcc.bnl.gov:443 \
+  -L 127.0.0.2:8443:api.brain.bnl.gov:443 \
   -M -S "$script_dir/tunnel.sock" \
   ${sdcc_uname}@ssh01.sdcc.bnl.gov
 
@@ -33,7 +33,7 @@ nohup conda run --no-capture-output -n bnl_proxy \
     script_dir=$1
     echo "$$" > "$script_dir/proxy_pid.log"
     exec mitmdump \
-      --mode reverse:https://inference0-api.sdcc.bnl.gov \
+      --mode reverse:https://api.brain.bnl.gov \
       --listen-host 127.0.0.1 \
       --listen-port 18000 \
       --set flow_detail=0 \
