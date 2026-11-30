@@ -24,7 +24,7 @@ ssh \
   -o ServerAliveCountMax=3 \
   -o ExitOnForwardFailure=yes \
   -f -N -A \
-  -L 127.0.0.2:8443:api.brain.bnl.gov:443 \
+  -L 127.0.0.1:8443:api.brain.bnl.gov:443 \
   -M -S "$script_dir/tunnel.sock" \
   ${sdcc_uname}@ssh01.sdcc.bnl.gov
 
